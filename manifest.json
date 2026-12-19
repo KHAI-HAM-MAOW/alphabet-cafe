@@ -1,0 +1,17 @@
+{
+  "name": "ຮ້ານກາເຟຕົວອັກສອນ — Alphabet Cafe",
+  "short_name": "Alphabet Cafe",
+  "description": "ເກມສອນເດັກຈັດວາງໂຕອັກສອນພາສາອັງກິດ ແລະ ເກົາຫຼີ ແປລາວ ແບບ Offline",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#293838",
+  "theme_color": "#ffd166",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/home-bg.jpg",
+      "sizes": "1344x756",
+      "type": "image/jpeg"
+    }
+  ]
+}
