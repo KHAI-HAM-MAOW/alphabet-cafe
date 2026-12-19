@@ -142,6 +142,14 @@ const CHIBI_COLORS = [
   { top: "#fbcfe8", bot: "#ec4899", depth: "#9d174d", rim: "#4a1830" }
 ];
 
+
+const EN_LETTER_SPEECH = {
+  A:'ay', B:'bee', C:'see', D:'dee', E:'ee', F:'eff', G:'gee',
+  H:'aitch', I:'eye', J:'jay', K:'kay', L:'el', M:'em', N:'en',
+  O:'oh', P:'pee', Q:'cue', R:'ar', S:'ess', T:'tee', U:'you',
+  V:'vee', W:'double you', X:'ex', Y:'why', Z:'zee'
+};
+
 const EN_PHONETICS = {
   A:"ເອ", B:"ບີ", C:"ຊີ", D:"ດີ", E:"ອີ", F:"ເອັຟ", G:"ຈີ",
   H:"ເອັດ", I:"ໄອ", J:"ເຈ", K:"ເຄ", L:"ແອລ", M:"ເອັມ", N:"ເອັນ",
@@ -590,8 +598,9 @@ function getLetterSpeech(char) {
     const info = ZH_RADICAL_INFO[char];
     return { text: info ? info.speech : char, code: 'zh-CN', lao: info ? info.lao : char };
   }
-  // English letter speech (uppercase exact letter name on both iOS and Android)
-  return { text: char.toUpperCase(), code: 'en-US', lao: EN_PHONETICS[char] || char };
+  // English letter speech: NEVER pass bare uppercase (prevents iOS/Android from saying "Capital A")
+  const up = char.toUpperCase();
+  return { text: EN_LETTER_SPEECH[up] || char.toLowerCase(), code: 'en-US', lao: EN_PHONETICS[up] || char };
 }
 
 function speakLetterOnce(char) {
@@ -915,16 +924,21 @@ function loadLevel(lvl) {
 
   if (state.lang === 'en') {
     let idx = 0;
+    let mixedWord = '';
     for (const ch of state.word) {
+      // Alternating uppercase / lowercase (ToDaY, DoG, CaT...)
+      const displayChar = (idx % 2 === 0) ? ch.toUpperCase() : ch.toLowerCase();
+      mixedWord += displayChar;
       const color = palette[idx % palette.length];
       const slotEl = document.createElement('div');
       slotEl.className = 'slot-letter';
-      slotEl.dataset.char = ch;
-      slotEl.innerHTML = makeChalkOutlineSVG(ch, 'en');
+      slotEl.dataset.char = displayChar;
+      slotEl.innerHTML = makeChalkOutlineSVG(displayChar, 'en');
       targetZone.appendChild(slotEl);
-      state.slots.push({ id: idx, char: ch, filled: false, el: slotEl, color });
+      state.slots.push({ id: idx, char: displayChar, filled: false, el: slotEl, color });
       idx++;
     }
+    state.wordDisplay = mixedWord;
   } else {
     state.syllables = (state.lang === 'ko')
       ? decomposeKoreanWord(state.word)
