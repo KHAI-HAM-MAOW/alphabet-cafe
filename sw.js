@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alphabet-cafe-v11';
+const CACHE_NAME = 'alphabet-cafe-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
